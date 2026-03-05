@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Cancelled</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: #f59e0b; padding: 32px 40px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .body { padding: 40px; }
+    .card { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 24px; margin: 24px 0; }
+    .footer { background: #f9fafb; padding: 24px 40px; text-align: center; border-top: 1px solid #e5e7eb; }
+    .footer p { color: #9ca3af; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Booking Cancelled</h1>
+    </div>
+    <div class="body">
+      <p style="font-size:18px;font-weight:600;color:#111827;">Hello, {{ passenger_name }}</p>
+      <p style="color:#6b7280;">Your booking has been cancelled.</p>
+      <div class="card">
+        <p style="margin:0 0 8px;"><strong>Booking:</strong> #{{ booking_id[:8]|upper }}</p>
+        <p style="margin:0 0 8px;"><strong>Route:</strong> {{ route }}</p>
+        <p style="margin:0 0 8px;"><strong>Departure:</strong> {{ departure_at }}</p>
+        <p style="margin:0 0 8px;"><strong>Refund Amount:</strong> {{ currency }} {{ refund_amount }}</p>
+        <p style="margin:0;"><strong>Refund Policy Applied:</strong> {{ refund_policy }}</p>
+      </div>
+      <p style="color:#6b7280;font-size:14px;">
+        {% if refund_amount and refund_amount != '0.00' %}
+        Your refund of {{ currency }} {{ refund_amount }} will appear on your original payment method within 5-10 business days.
+        {% else %}
+        No refund is applicable based on our cancellation policy (cancelled less than 2 hours before departure).
+        {% endif %}
+      </p>
+    </div>
+    <div class="footer"><p>Transport Platform &mdash; We hope to see you again soon.</p></div>
+  </div>
+</body>
+</html>

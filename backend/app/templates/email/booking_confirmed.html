@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: #1a56db; padding: 32px 40px; text-align: center; }
+    .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 600; }
+    .header p { color: #bfdbfe; margin: 8px 0 0; font-size: 14px; }
+    .body { padding: 40px; }
+    .greeting { font-size: 18px; color: #111827; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+    .card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+    .card-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb; }
+    .card-row:last-child { border-bottom: none; }
+    .card-label { color: #6b7280; font-size: 13px; }
+    .card-value { color: #111827; font-size: 13px; font-weight: 600; }
+    .badge { display: inline-block; background: #d1fae5; color: #065f46; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+    .footer { background: #f9fafb; padding: 24px 40px; text-align: center; border-top: 1px solid #e5e7eb; }
+    .footer p { color: #9ca3af; font-size: 12px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Booking Confirmed</h1>
+      <p>Your seat is reserved and payment received</p>
+    </div>
+    <div class="body">
+      <p class="greeting">Hello, {{ passenger_name }}!</p>
+      <p class="subtitle">Your booking has been confirmed. Here are your trip details:</p>
+
+      <div class="card">
+        <div class="card-row">
+          <span class="card-label">Booking Reference</span>
+          <span class="card-value">#{{ booking_id[:8]|upper }}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Route</span>
+          <span class="card-value">{{ route }}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Departure</span>
+          <span class="card-value">{{ departure_at }}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Arrival (est.)</span>
+          <span class="card-value">{{ arrival_at }}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Seat Number</span>
+          <span class="card-value">{{ seat_number }}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Amount Paid</span>
+          <span class="card-value">{{ currency }} {{ total_amount }}</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Status</span>
+          <span class="card-value"><span class="badge">Confirmed</span></span>
+        </div>
+      </div>
+
+      <p style="color:#6b7280; font-size:13px; line-height:1.6;">
+        Please arrive at the departure point at least 15 minutes before departure.
+        Keep this email as your booking confirmation.
+      </p>
+    </div>
+    <div class="footer">
+      <p>Transport Platform &mdash; Questions? Reply to this email.</p>
+      <p style="margin-top:8px;">Booking ID: {{ booking_id }}</p>
+    </div>
+  </div>
+</body>
+</html>
